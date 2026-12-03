@@ -2,6 +2,9 @@
 # Resource Centre System
 # ============================================================
 
+from email.mime import message
+
+
 MENU_MIN = 0
 MENU_MAX = 5
 TYPE_CAMERA = 1
@@ -9,6 +12,12 @@ TYPE_LAPTOP = 2
 AVAILABLE = "Yes"
 LOANED = "No"
 
+
+def print_header(message):
+    print("")
+    print("==============================================")
+    print(message)
+    print("==============================================")
 
 
 cameras = [
@@ -45,13 +54,7 @@ def go():
     while choice != 0:
 
         if choice == 1:
-            print("")
-            print("==============================================")
             print("Add an item")
-            print("==============================================")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
             item_type = int(input("Enter option to select item type >"))
             if item_type == TYPE_CAMERA:
                 tag = input("Enter asset tag >")
